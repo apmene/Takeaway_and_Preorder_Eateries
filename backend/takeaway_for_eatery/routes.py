@@ -5,10 +5,20 @@ from takeaway_for_eatery.models import Item,Eatery
 from flask_login import login_user, current_user, login_required, logout_user
 from wtforms.validators import ValidationError
 
+@app.route('/takeaway/eatery/base')
+@login_required
+def base_page():
+    print("lite")
+    pendingorderlist=Eatery.get_pending_orders_by_eatery(current_user.name)
+    print (pendingorderlist)
+    
+    return render_template("base.html", eatery = current_user,orderlist=pendingorderlist)
+
 @app.route('/takeaway/eatery/home')
 @login_required
 def home_page():
     return render_template("eatery_home_page.html", eatery = current_user)
+
 
 @app.route('/takeaway/eatery/menu')
 @login_required
@@ -58,7 +68,7 @@ def register_page():
         eatery.save_to_database()
         login_user(eatery)
         flash(f'You are succesfully logged in as : {eatery.name}', category = 'success')
-        return render_template('base.html')
+        return redirect(url_for('base_page'))
     if form.errors !={}:
         for field, errors in form.errors.items():
             for error in errors:
@@ -75,7 +85,7 @@ def login_page():
             if attempted_eatery.check_password_correction(attempted_password = form.password.data):
                 login_user(attempted_eatery)
                 flash(f'You are succesfully logged in as : {attempted_eatery.name}', category = 'success')
-                return render_template('base.html')
+                return redirect(url_for('base_page'))
             else:
                 flash('Username and password do not match! Please try again.', category = 'error')
         else:

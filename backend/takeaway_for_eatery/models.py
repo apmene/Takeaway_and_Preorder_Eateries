@@ -141,7 +141,10 @@ class Eatery(UserMixin):
         pic_name += ".jpg"
         return pic_name
 
-  
+    @staticmethod
+    def get_pending_orders_by_eatery(eatery_name):
+        pending_orders = list(db.order.find({"eatery_name": eatery_name, "status": "pending"}))
+        return pending_orders
    
 class Item():
     def __init__(self,name=None,eatery=None,item_id=None,description=None,unit_price=None):
