@@ -175,7 +175,31 @@ class Item():
     def find_by_eatery_name(eatery_name):
         return list(db.item.find({"eatery" : eatery_name}))
 
-      
+
+    @staticmethod  
+    def add_new_item(name, eatery, description, unit_price):
+        last_item = db.item.find_one(sort=[("item_id", -1)])
+        if last_item:
+            last_id = last_item['item_id']
+            prefix, num = last_id.split('_')
+            new_id = f"{prefix}_{int(num) + 1:03d}"
+        else:
+            new_id = "FK_001"
+
+        new_item = {
+            "name": name,
+            "eatery": eatery,
+            "item_id": new_id,
+            "description": description,
+            "unit_price": unit_price
+        }
+        db.item.insert_one(new_item)
+        # return new_id
+
+  
+   
+
+
    
 
     

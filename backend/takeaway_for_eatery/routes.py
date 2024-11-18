@@ -13,7 +13,12 @@ def home_page():
 @app.route('/takeaway/eatery/menu')
 @login_required
 def menu_page():
-    return render_template("eatery_menu_page.html", eatery = current_user)  
+    itemsdata=Item.find_by_eatery_name(current_user.name)
+    itemobjlist=[]
+    for i in range(len(itemsdata)):
+        itemobjlist.append(Item.find_by_item_id(itemsdata[i]['item_id']))
+    print (itemobjlist)
+    return render_template("eatery_menu_page.html", eatery = current_user,item_list=itemsdata)  
 
 @app.route('/takeaway/eatery/myprofile')
 @login_required
@@ -95,5 +100,16 @@ def password_reset_page():
                 flash(f"Error in {field}: {error}", category='error')
     return render_template('eatery_password_reset_form.html', form = form)
 
+
+
+@app.route('/takeaway/eatery/addnewitem', methods=['GET','POST'])
+@login_required
+def new_item_page():
+    form=ItemForm()
+    if form.validate_on_submit():
+        Item.add_new_item(form.item_name.data,current_user.name,form.item_description.data,form.item_price.data)
+        flash(f"Item added to menu", category='success')
+        return redirect(url_for('menu_page'))
+    return render_template("eatery_new_item_page.html", eatery = current_user, form=form)
 
 

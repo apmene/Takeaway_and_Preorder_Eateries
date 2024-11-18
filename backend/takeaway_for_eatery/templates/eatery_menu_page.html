@@ -5,5 +5,18 @@
 {% endblock %}
 
 {% block content %}
-To be implemented
+<ol>
+{% for item in item_list %}
+<p>
+<li>
+<div> {{item.name}} </div> 
+<div> {{item.description}} </div> 
+<div> {{item.unit_price}} </div> 
+</li>
+
+</p>
+{% endfor %}
+
+</ol>
+<a href="{{url_for('new_item_page')}}">Add new item to menu</a>
 {% endblock %}

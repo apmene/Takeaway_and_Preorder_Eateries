@@ -50,11 +50,12 @@ class PasswordResetForm(FlaskForm):
     submit = SubmitField(label="Save Changes")
 
 class ItemForm(FlaskForm):
-    item_name = StringField(label='Item Name', validators=[DataRequired()], render_kw={'readonly': True})
-    item_price = FloatField(label='item price', validators=[DataRequired()], render_kw={'readonly': True})
-    item_id = HiddenField(label='item id',validators=[DataRequired()])
-    item_description = StringField(label='item description', validators=[DataRequired()], render_kw={'readonly':True})
-    item_eatery = HiddenField(label="item eatery", validators=[DataRequired()])
+    item_name = StringField(label='Item Name', validators=[DataRequired()])
+    item_price = FloatField(label='item price', validators=[DataRequired()])
+    # item_id = StringField(label='item id',validators=[DataRequired()])
+    item_description = StringField(label='item description', validators=[DataRequired()])
+    # item_eatery = HiddenField(label="item eatery", validators=[DataRequired()])
+    submit = SubmitField(label="Add new item")
 
 class MenuForm(FlaskForm):
     items = FieldList(FormField(ItemForm), min_entries=0)
