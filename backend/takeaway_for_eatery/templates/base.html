@@ -1,0 +1,39 @@
+{% extends 'flash_base.html' %}
+
+{% block title %}
+Takeaway and Preorder for Eateries
+{% endblock %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('home_page') }}">Takeaway and Preorder for Eateries</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('home_page') }}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('profile_page') }}">My Profile</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container mt-4">
+  <h1 class="text-center mb-4">Welcome to Takeaway and Preorder for Eateries!</h1>
+  
+  {% block eatery_list %}
+  {% endblock %}
+</main>
+
+<footer class="bg-light text-center text-muted py-3 mt-5">
+  <div class="container">
+    &copy; 2024 Takeaway and Preorder. All rights reserved.
+  </div>
+</footer>
+{% endblock %}
