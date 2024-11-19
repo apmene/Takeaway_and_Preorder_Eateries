@@ -85,7 +85,7 @@ def login_page():
             if attempted_eatery.check_password_correction(attempted_password = form.password.data):
                 login_user(attempted_eatery)
                 flash(f'You are succesfully logged in as : {attempted_eatery.name}', category = 'success')
-                return redirect(url_for('base_page'))
+                return redirect(url_for('home_page'))
             else:
                 flash('Username and password do not match! Please try again.', category = 'error')
         else:
