@@ -24,33 +24,56 @@ Takeaway and Preorder for Eateries
   </div>
 </nav>
 
-<main class="container mt-4">
-  <h1 class="text-center mb-4">Welcome to Takeaway and Preorder for Eateries!</h1>
+
+
+{% block pending_orders %}
+<div class="container mt-5">
+  <h2 class="mb-4">Pending Orders</h2>
   
-  {% block eatery_list %}
-  {% endblock %}
-</main>
-{%block pending_orders%}
-<ol>
-{% for order in orderlist %}
-<p>
-
-<li>
+  {% if orderlist %}
+    {% for order in orderlist %}
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header">
+        <h5 class="mb-1">Order from {{ order['user'] }}</h5>
+        <small class="text-muted">Status: {{ order['status'] }}</small>
+      </div>
+      <div class="card-body">
+        <p><strong>Contact:</strong> {{ order['contact_details'] }}</p>
+        <p><strong>Payment Method:</strong> {{ order['mode_of_payment'] }}</p>
+        <p><strong>Total:</strong> ₹{{ order['grand_total'] }}</p>
+        
+        <h6 class="mt-4">Items:</h6>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Price (₹)</th>
+                <th>Quantity</th>
+                <th>Total Price (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in order['item_details'] %}
+              <tr>
+                {% for detail in item %}
+                  {% set key, value = detail.split(' : ') %}
+                  <td>{{ value }}</td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-center">No pending orders at the moment.</p>
+  {% endif %}
   
-<div> {{order['user']}} </div> 
-<div> {{order['contact_details']}} </div> 
-<div> {{order['item_details']}} </div> 
-<div> {{order['mode_of_payment']}} </div> 
-<div> {{order['grand_total']}} </div> 
-<div> {{order['status']}} </div> 
-
-</li>
-
-</p>
-{% endfor %}
-</ol>
-
-{%endblock%}
+</div>
+{% endblock %}
 
 <footer class="bg-light text-center text-muted py-3 mt-5">
   <div class="container">

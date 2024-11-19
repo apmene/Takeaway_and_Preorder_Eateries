@@ -5,18 +5,39 @@
 {% endblock %}
 
 {% block content %}
-<ol>
-{% for item in item_list %}
-<p>
-<li>
-<div> {{item.name}} </div> 
-<div> {{item.description}} </div> 
-<div> {{item.unit_price}} </div> 
-</li>
-
-</p>
-{% endfor %}
-
-</ol>
-<a href="{{url_for('new_item_page')}}">Add new item to menu</a>
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('home_page') }}">Takeaway and Preorder for Eateries</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('home_page') }}">Eatery home page</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('profile_page') }}">My Profile</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+<div class="container mt-4">
+  <h1 class="mb-4">{{ eatery.name }} Menu</h1>
+  <div class="row">
+    {% for item in item_list %}
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ item.name }}</h5>
+          <p class="card-text">{{ item.description }}</p>
+          <p class="card-text"><strong>Price: ₹{{ item.unit_price }}</strong></p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <a href="{{ url_for('new_item_page') }}" class="btn btn-primary mt-3">Add new item to menu</a>
+</div>
 {% endblock %}
