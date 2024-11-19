@@ -50,7 +50,7 @@ class PasswordResetForm(FlaskForm):
     submit = SubmitField(label="Save Changes")
 
 class ItemForm(FlaskForm):
-    item_name = StringField(label='Item Name', validators=[DataRequired()])
+    item_name = StringField(label='Item name', validators=[DataRequired()])
     item_price = FloatField(label='item price', validators=[DataRequired()])
     # item_id = StringField(label='item id',validators=[DataRequired()])
     item_description = StringField(label='item description', validators=[DataRequired()])
