@@ -1,0 +1,83 @@
+{% extends 'flash_base.html' %}
+
+{% block title %}
+Takeaway and Preorder for Eateries
+{% endblock %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('home_page') }}">Takeaway and Preorder for Eateries</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('home_page') }}">Eatery home page</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('profile_page') }}">My Profile</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+{% block pending_orders %}
+<div class="container mt-5">
+  <h2 class="mb-4">Pending Orders</h2>
+  
+  {% if orderlist %}
+    {% for order in orderlist %}
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header">
+        <h5 class="mb-1">Order from {{ order['user'] }}</h5>
+        <small class="text-muted">Status: {{ order['status'] }}</small>
+      </div>
+      <div class="card-body">
+        <p><strong>Contact:</strong> {{ order['contact_details'] }}</p>
+        <p><strong>Payment Method:</strong> {{ order['mode_of_payment'] }}</p>
+        <p><strong>Total:</strong> ₹{{ order['grand_total'] }}</p>
+        
+        <h6 class="mt-4">Items:</h6>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Price (₹)</th>
+                <th>Quantity</th>
+                <th>Total Price (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in order['item_details'] %}
+              <tr>
+                {% for detail in item %}
+                  {% set key, value = detail.split(' : ') %}
+                  <td>{{ value }}</td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-center">No pending orders at the moment.</p>
+  {% endif %}
+  
+</div>
+{% endblock %}
+
+<footer class="bg-light text-center text-muted py-3 mt-5">
+  <div class="container">
+    &copy; 2024 Takeaway and Preorder. All rights reserved.
+  </div>
+</footer>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'flash_base.html' %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('home_page') }}">Takeaway and Preorder for Eateries</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('home_page') }}">Eatery home page</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('profile_page') }}">My Profile</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+<div class="container mt-4">
+  <h2 class="mb-4">Add New Menu Item</h2>
+  <form method="POST" class="bg-light p-4 rounded shadow-sm">
+    {{ form.hidden_tag() }}
+    
+    <div class="mb-3">
+      {{ form.item_name.label(class="form-label") }}
+      {{ form.item_name(class="form-control", placeholder="Enter new item name", size="32") }}
+    </div>
+   
+    <div class="mb-3">
+      {{ form.item_description.label(class="form-label") }}
+      {{ form.item_description(class="form-control", placeholder="Enter new item description", size="32") }}
+    </div>
+    
+    <div class="mb-3">
+      {{ form.item_price.label(class="form-label") }}
+      {{ form.item_price(class="form-control", placeholder="Enter new item price", size="32") }}
+    </div>
+
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+</div>
+{% endblock %}
+
+
+
+

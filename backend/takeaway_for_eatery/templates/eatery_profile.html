@@ -1,0 +1,51 @@
+{% extends 'flash_base.html' %}
+
+{% block title %}Profile Page{% endblock %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('home_page') }}">Takeaway and Preorder for Eateries</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('home_page') }}">Eatery home page</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('profile_page') }}">My Profile</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Welcome, {{ eatery.name }}!</h3>
+        </div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Name:</strong> {{ eatery.name }}</li>
+            <li class="list-group-item"><strong>Manager Name:</strong> {{ eatery.manager_name }}</li>
+            <li class="list-group-item"><strong>Phone Number:</strong> {{ eatery.phone_number }}</li>
+            <li class="list-group-item"><strong>Email ID:</strong> {{ eatery.email_id }}</li>
+            <li class="list-group-item"><strong>Working Hours:</strong> {{ eatery.working_hours }}</li>
+            <li class="list-group-item"><strong>Description:</strong> {{ eatery.description }}</li>
+            <li class="list-group-item"><strong>Username:</strong> {{ eatery.username }}</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <form action="{{ url_for('logout') }}" method="post">
+            <button type="submit" class="btn btn-danger">Logout</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
